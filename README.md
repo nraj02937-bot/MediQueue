@@ -9,6 +9,26 @@ The project is a React (Vinext/Next-compatible) web frontend with TypeScript ser
 
 The public educational demo uses a separate database workspace per browser. It contains only fictional records; never enter real medical or personal information. Log out and switch roles in the same browser so that the same queue is available. Workspaces expire after seven days.
 
+## Screenshots
+
+Actual public demo screens captured on 25 December 2026 using a fictional appointment.
+
+| Patient | Doctor | Admin |
+| --- | --- | --- |
+| ![Token booked](docs/screenshots/MediQueue_03_Patient_Token.jpg) | ![Doctor waiting queue](docs/screenshots/MediQueue_04_Doctor_Queue.jpg) | ![Clinic overview](docs/screenshots/MediQueue_07_Admin_Dashboard.jpg) |
+
+[Homepage](docs/screenshots/MediQueue_01_Home.jpg) · [Doctor search](docs/screenshots/MediQueue_02_Find_Doctor.jpg) · [Consultation form](docs/screenshots/MediQueue_05_Consultation.jpg) · [Prescription](docs/screenshots/MediQueue_06_Prescription.jpg)
+
+### Scan the live demo
+
+[![Scan QR code to open MediQueue live demo](docs/MediQueue_Live_Demo_QR.png)](https://mediqueue-clinic-demo.biglatte512.chatgpt.site)
+
+## Verification
+
+- Live public browser check (25 December 2026): landing page, patient token T-001, doctor queue, call-next, completed consultation, patient prescription display and admin totals all verified using fictional data in one browser.
+- Automated Node 24 / SQLite-backed API test: PASS (legacy privacy, separate browser workspaces, role switching, duplicate prevention, cross-workspace rejection, FIFO consultation, prescription, admin isolation and fictional email restrictions).
+- The print control was visible; physical printing and independent phone testing were not part of this final check. This is an educational prototype, not production medical software.
+
 ## Demo accounts
 
 All demo accounts use password **Demo1234!**. The known passwords are intentionally for isolated demo accounts only. Do not enter real medical or personal information. Register fictional accounts using @example.test or @mediqueue.demo.
