@@ -7,11 +7,11 @@ The project is a React (Vinext/Next-compatible) web frontend with TypeScript ser
 
 [**Open MediQueue — Live Website**](https://mediqueue-clinic-demo.biglatte512.chatgpt.site)
 
-The working application is privately hosted and requires authorized ChatGPT sign-in. Use the demo accounts below with fictional data only.
+The public educational demo uses a separate database workspace per browser. It contains only fictional records; never enter real medical or personal information. Log out and switch roles in the same browser so that the same queue is available. Workspaces expire after seven days.
 
 ## Demo accounts
 
-All demo accounts use password **Demo1234!**. The hosted site is private. Do not make the demo public or use real medical information.
+All demo accounts use password **Demo1234!**. The known passwords are intentionally for isolated demo accounts only. Do not enter real medical or personal information. Register fictional accounts using @example.test or @mediqueue.demo.
 
 | Role | Email |
 | --- | --- |
@@ -27,17 +27,22 @@ Requirements: Node.js 22.13+ (Node 24 recommended), npm, internet for npm packag
 npm ci
 npm run build
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_woozy_ezekiel_stane.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_serious_chat.sql
 npm run start
 ```
-Use the local URL printed by Wrangler (usually http://127.0.0.1:8787). Apply the SQL migration only once for each local DB. Local database is separate from hosted database. Browser cookies are Secure; localhost/127.0.0.1 are generally treated as trustworthy origins. For GitHub, initialize a new repository or add these source files to an existing repository; do not commit node_modules, local DB, secrets or build artifacts. No GitHub account is linked here.
+Use the local URL printed by Wrangler (usually http://127.0.0.1:8787). Apply both migrations only once for each local DB, in filename order. Run the second migration using the same command with its filename. Local database is separate from hosted database. Browser cookies are Secure; localhost/127.0.0.1 are generally treated as trustworthy origins. For GitHub, initialize a new repository or add these source files to an existing repository; do not commit node_modules, local DB, secrets or build artifacts. 
 
 ## Demonstration sequence
 1. Sign in as patient, select Dr. Aditi Sharma, enter a fictional reason and book a token.
-2. In a second browser profile, sign in as doctor and click Call next patient.
-3. Return to patient; queue status refreshes automatically every 5 seconds.
-4. Doctor enters fictional consultation details and completes consultation.
-5. Patient opens Prescriptions, selects the completed token, then prints.
+2. In the same browser, log out and sign in as doctor and click Call next patient.
+3. Log out and return to patient in the same browser; queue status refreshes automatically every 5 seconds.
+4. Switch back to the doctor in the same browser, enter fictional consultation details and complete consultation.
+5. Switch back to patient and open Prescriptions, selects the completed token, then prints.
 6. Admin can see today's appointment counts, patient accounts, doctor availability, and add doctors.
+
+## Test browser isolation
+
+Run `node scripts/test-demo-isolation.mjs` with Node.js 24. It tests separate workspaces, cross-workspace access rejection, booking, consultation, prescription, and admin isolation against the SQLite migration.
 
 ## Implementation
 - `app/page.tsx`: responsive patient, doctor and admin views, authentication, booking, search, queue polling, prescription printing.
@@ -49,4 +54,4 @@ Use the local URL printed by Wrangler (usually http://127.0.0.1:8787). Apply the
 Tokens increment per doctor per India calendar day, with FIFO consultation order. Database partial unique indexes prevent more than one active consultation per doctor per day and more than one live booking per patient per day. The estimated wait is patients ahead × average consultation time; actual times vary. This is token-based queue booking, not time-slot appointment scheduling.
 
 ## Limitations
-Demo credentials are intentionally known and must never be used for real care. This prototype has role checks and password hashing but does not include production privacy/compliance audit, MFA, password recovery, rate limiting, notification delivery, emergency triage or medical decision support. Shared demo accounts can see each other's demo records. Queue updates use polling, not WebSockets. Overnight appointments are not automatically rolled over.
+Demo credentials are intentionally known and must never be used for real care. This prototype has role checks and password hashing but does not include production privacy/compliance audit, MFA, password recovery, rate limiting, notification delivery, emergency triage or medical decision support. Demo records are isolated per browser workspace using a random HttpOnly cookie, scoped sessions and database queries. Expired workspaces are cleaned up in bounded batches when a new workspace is created. Legacy private-demo records are not exposed or deleted. No cross-browser workspace sharing is provided. Queue updates use polling, not WebSockets. Overnight appointments are not automatically rolled over.
