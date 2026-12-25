@@ -3,6 +3,12 @@
 A college minor-project prototype, not production medical software. Use only fictional data. 
 The project is a React (Vinext/Next-compatible) web frontend with TypeScript server API and Cloudflare D1 (SQLite-compatible) database. It is built for a Cloudflare Worker deployment rather than a separate Express server.
 
+## Live Demo
+
+[**Open MediQueue — Live Website**](https://mediqueue-clinic-demo.biglatte512.chatgpt.site)
+
+The working application is privately hosted and requires authorized ChatGPT sign-in. Use the demo accounts below with fictional data only.
+
 ## Demo accounts
 
 All demo accounts use password **Demo1234!**. The hosted site is private. Do not make the demo public or use real medical information.
